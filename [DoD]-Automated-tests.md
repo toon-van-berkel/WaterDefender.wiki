@@ -16,4 +16,4 @@ Every test should also be tested against different screenwidths;
 * < 900px wide (Tablet portrait mode)
 * < 1200px wide (Tablet landscape mode)
 * < 1800px wide (Normal monitors)
-* > 1800px wide (Widescreen monitors)
+* \> 1800px wide (Widescreen monitors)
