@@ -5,4 +5,4 @@ In this page we'll write the high level parts of the Definition of Done (DoD), f
 * [WCAG AA compliant](https://github.com/toon-van-berkel/toons-wcag-tester)
 * Total page loading time < 700ms with a database of 1 million entries
 * Everyone uses Prettier to format their files, this is automatically configured for this project.
-* User story is conform to the styling framework
+* User story is conform to the [Styling Framework]()
