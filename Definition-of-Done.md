@@ -3,5 +3,5 @@ In this page we'll write the high level parts of the Definition of Done (DoD), f
 * [Automated tests](https://github.com/toon-van-berkel/WaterDefender/wiki/%5BDoD%5D-Automated-tests)
 * Every modal had a factory.
 * [WCAG AA compliant](https://github.com/toon-van-berkel/toons-wcag-tester)
-* Total page load < 700ms with a database of 1 million entries
+* Total page loading time < 700ms with a database of 1 million entries
 * Everyone uses Prettier to format their files, this is automatically configured for this project.
