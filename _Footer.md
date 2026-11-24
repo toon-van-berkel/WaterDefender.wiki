@@ -1,0 +1,1 @@
+![A shield with inside a wave that has a water bottle floating in the wave.](https://github.com/toon-van-berkel/WaterDefender/blob/main/public/social-card.png)
