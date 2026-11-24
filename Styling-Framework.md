@@ -1,0 +1,1 @@
+For this project there's a styling framework we made, it's both in Figma and in pictures right here;
