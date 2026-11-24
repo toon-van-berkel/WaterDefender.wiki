@@ -1,0 +1,3 @@
+- [Home](./Home.md)
+- [Definition of Done](./Definition-of-Done.md)
+  - [Automated tests](./[DoD]-Automated-tests.md)
