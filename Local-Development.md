@@ -7,7 +7,7 @@
 ### Requirements
 
 - Git
-- PHP 8.5 (development target); the audited lockfile requires at least PHP 8.4.1. Install PHP extensions required by Composer, including PDO SQLite, cURL, DOM/XML, mbstring, intl and ZIP.
+- PHP 8.5 for local development; the Composer lockfile requires PHP 8.4.1 or later. Install PHP extensions required by Composer, including PDO SQLite, cURL, DOM/XML, mbstring, intl and ZIP.
 - Composer
 - Node.js 26.13.1
 - npm 12.2.3
@@ -129,7 +129,7 @@ hmr: {
 },
 ```
 
-Start the following services in separate terminals:
+Start the following services in separate terminals (a queue worker is optional for asynchronous jobs):
 
 ```bash
 npm run dev
@@ -199,7 +199,6 @@ Stop the container when it is no longer required:
 ```bash
 docker compose stop mailpit
 ```
-
 #### Stripe payment testing
 
 See [Stripe Configuration](https://github.com/toon-van-berkel/WaterDefender/wiki/Stripe-Configuration) for all Dashboard settings, test keys, products, webhook events and CLI instructions.

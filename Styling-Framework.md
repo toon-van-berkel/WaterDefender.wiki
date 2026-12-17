@@ -4,14 +4,14 @@ Stylesheets live in `resources/css/`. Use the shared SCSS variables, Tailwind ut
 
 ## Stylesheet organization
 
-| Location                                           | Responsibility                                                     |
-| -------------------------------------------------- | ------------------------------------------------------------------ |
-| `app.css` / `app.scss`                             | CSS and SCSS entry points.                                         |
-| `variable.scss`                                    | Shared styling variables.                                          |
-| `base.scss`                                        | Base styling.                                                      |
-| `resources/css/components`                         | Reusable component styles.                                         |
-| `resources/css/layout`                             | Header, footer, sidebar and shared layout styles.                  |
-| `resources/css/pages`                              | Page-specific styles.                                              |
+| Location | Responsibility |
+| --- | --- |
+| `app.css` / `app.scss` | CSS and SCSS entry points. |
+| `variable.scss` | Shared styling variables. |
+| `base.scss` | Base styling. |
+| `resources/css/components` | Reusable component styles. |
+| `resources/css/layout` | Header, footer, sidebar and shared layout styles. |
+| `resources/css/pages` | Page-specific styles. |
 | `resources/css/mixins` / `resources/css/utilities` | Shared patterns and utilities, including accessibility and motion. |
 
 The project uses SCSS and Tailwind CSS. Review the existing styles before introducing new rules.
@@ -27,6 +27,6 @@ The project uses SCSS and Tailwind CSS. Review the existing styles before introd
 
 ## Design reference
 
-[View the WaterDefender design in Figma](https://www.figma.com/design/hGwwxIlItXOqkWtlkIBZys/WaterDefender?node-id=401-2110&t=s6K0Yj0ujWUZWVUX-1). The project team has shared this design for public viewing. Use it as the visual reference and the current implementation for the available component API.
+[View the WaterDefender design in Figma](https://www.figma.com/design/hGwwxIlItXOqkWtlkIBZys/WaterDefender?node-id=401-2110&t=s6K0Yj0ujWUZWVUX-1). Use the Figma design as the visual reference and the current implementation for the available component API.
 
 Return to the [Definition of Done](https://github.com/toon-van-berkel/WaterDefender/wiki/Definition-of-Done).

@@ -6,12 +6,22 @@
 
 ### Environment layout
 
-The current hosting setup uses an Ubuntu 26.04 LTS x86-64 server running Nginx, PHP 8.5-FPM, SQLite and two independent Laravel installations. PHP 8.5.4, Composer 2.9.5, Nginx 1.28.3, Node 26.14.0 and npm 11.21.3 were observed on the server. Use the repository's Volta pins for reproducible local frontend development; CI currently uses PHP 8.4 and Node 22, so the version matrix is not identical.
+Hosting uses Ubuntu 26.04 LTS (x86-64), Nginx, PHP-FPM, SQLite and two separate Laravel installations.
 
-| Environment | Branch    | External endpoint                                    | Internal Reverb port |
-| ----------- | --------- | ---------------------------------------------------- | -------------------- |
-| Development | `develop` | [dev.waterdefender.eu](https://dev.waterdefender.eu) | 8081                 |
-| Production  | `main`    | [waterdefender.eu](https://waterdefender.eu)         | 8080                 |
+| Runtime | Hosting (16 December 2026) | CI | Local development |
+| --- | --- | --- | --- |
+| PHP | 8.5.4 | 8.4 | 8.5 |
+| Node.js | 26.14.0 | 22 | 26.13.1 |
+| npm | 11.21.3 | — | 12.2.3 |
+| Composer | 2.9.5 | 2 | Composer 2 |
+| Nginx | 1.28.3 | — | — |
+
+Use the Volta pins in `package.json` for local frontend development.
+
+| Environment | Branch | External endpoint | Internal Reverb port |
+| --- | --- | --- | --- |
+| Development | `develop` | [dev.waterdefender.eu](https://dev.waterdefender.eu) | 8081 |
+| Production | `main` | [waterdefender.eu](https://waterdefender.eu) | 8080 |
 
 ```mermaid
 flowchart LR
@@ -100,13 +110,15 @@ php artisan donations:cleanup-checkouts --dry-run
 php artisan schedule:list
 ```
 
-The server inspection on 16 December 2026 found running Reverb and SMTP services, no dedicated Laravel queue or scheduler process and no application entries in the inspected cron and timer locations. The queue is not required for the synchronous mail or chat flows. Install scheduler supervision to execute the registered cleanup task.
+The scheduler must run every minute to execute the registered cleanup task. The hosted setup inspected on 16 December did not have an application scheduler in the checked cron and timer locations; configure and verify the scheduler in each environment.
 
 ### Updating an existing deployment
 
-The current server-side update script targets either environment, pulls changes (including a hard reset of tracked files), installs Composer and npm dependencies, builds Vite+ assets, runs database migrations and reapplies file permissions. The repository defines a CI-success SSH deployment workflow for `develop`. The current server also has a script target for production. The audited repository contains no production deployment workflow. The inspected server had no application cron entry in the checked locations.
+The hosted update script (`updatedev.sh`) supports `dev` and `prod` targets. Development deployment uses a CI-success SSH workflow on `develop`; production has a server-side update target. The script resets tracked changes, pulls the branch, installs Composer and npm dependencies, builds Vite+ assets, runs database migrations and reapplies permissions. Keep uncommitted changes out of deployed checkouts.
 
-For a safer controlled update, run the following from the correct checkout as the deployment user, after validating CI and taking a consistent database backup. This is a recommended procedure, not a verbatim copy of the running script:
+#### Manual deployment
+
+After CI passes and a consistent database backup is available, run these commands from the correct checkout as the deployment user:
 
 ```bash
 git pull --ff-only
@@ -122,7 +134,7 @@ Restart the appropriate Reverb service after deploying changes; restart other lo
 
 ### Operational checks and recovery
 
-The audited repository has no scheduled application backup or tested restoration workflow. Before handover, establish and test a consistent SQLite backup and restore process, preserve the environment's application key securely, and agree a rollback procedure. The deployment workflow does not itself guarantee that the server checks out the exact tested commit; verify the deployed revision.
+Back up the SQLite database consistently and preserve the application key securely. Establish a tested restore and rollback procedure before deployment. Check that the deployed revision matches the commit that passed CI. Backup and restore automation is not provided by the repository.
 
 The default framework single and daily log channels use `storage/logs/laravel.log`; actual server log destinations and retention are environment-specific. The application also stores activity and email-delivery records separately. The `/up` route is not a comprehensive Stripe, SMTP or Reverb health check.
 

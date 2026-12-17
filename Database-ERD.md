@@ -2,7 +2,7 @@
 
 ## Database & ERD
 
-SQLite schema: 18 application/framework tables, 182 columns and 13 enforced foreign keys in the exported stabilization schema (excluding SQLite internals). The diagrams show keys and principal fields; `database/migrations/` defines the complete schema.
+SQLite schema: 18 application/framework tables, 182 columns and 13 enforced foreign keys in the exported SQLite schema (excluding SQLite internals). The diagrams show keys and principal fields; `database/migrations/` defines the complete schema.
 
 ### Donations and payments
 
@@ -159,13 +159,13 @@ Passkeys cascade on physical user deletion. The other 12 foreign keys use `ON DE
 
 ### Framework tables
 
-| Table                                | Purpose                                                       |
-| ------------------------------------ | ------------------------------------------------------------- |
-| `migrations`                         | Applied migration history                                     |
-| `password_reset_tokens`              | Password reset tokens keyed by email                          |
-| `sessions`                           | Session payload and optional indexed user ID (no database FK) |
-| `cache`, `cache_locks`               | Shared database cache and locks                               |
-| `jobs`, `job_batches`, `failed_jobs` | Queue storage and failure tracking                            |
+| Table | Purpose |
+| --- | --- |
+| `migrations` | Applied migration history |
+| `password_reset_tokens` | Password reset tokens keyed by email |
+| `sessions` | Session payload and optional indexed user ID (no database FK) |
+| `cache`, `cache_locks` | Shared database cache and locks |
+| `jobs`, `job_batches`, `failed_jobs` | Queue storage and failure tracking |
 
 When changing the schema, create a new migration and update the models, factories, tests and ERD together. Do not edit historical migrations that have already run in shared environments.
 

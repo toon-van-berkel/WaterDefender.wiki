@@ -33,16 +33,16 @@ See [UI Components](https://github.com/toon-van-berkel/WaterDefender/wiki/UI-Com
 
 The application uses server-rendered Blade templates, Livewire components and Laravel services rather than a separate public REST API. Public pages, the donor dashboard and staff dashboards share the same application. Stripe handles payment collection; Reverb and Echo support real-time chat; mail delivery uses synchronous Laravel Mail. The delivery service logs attempts and statuses, with idempotency keys and cache locks. A sent log records acceptance by the configured transport, not delivery to an inbox. Chat-message events implement `ShouldBroadcastNow`.
 
-| Area                       | Entry points and implementation                                                                                                  |
-| -------------------------- | -------------------------------------------------------------------------------------------------------------------------------- |
-| Authentication             | `app/Actions/Fortify`, `auth.php`, user model and profile Livewire pages                                                         |
-| Donation checkout          | `CreateDonation.php`, `DonationCheckoutService.php`, `DonationDraftService.php`                                                  |
-| Payment processing         | `StripeWebhookController.php`, `DonationResultController.php`, `StripeDonationService.php`, `StripeRecurringDonationService.php` |
-| Persistence                | `RecordDonation.php`, `app/Models`, `database/migrations`                                                                        |
-| Donor dashboard            | `DonationsOverview.php`, `ShowDonation.php`, `DonationReceiptController.php`                                                     |
-| Mail                       | `DonationNotificationService.php`, `EmailDeliveryService.php`, `app/Mail`                                                        |
-| Support and administration | `support.php`, `admin.php`, `channels.php`, `SupportInbox.php`, `SupportChat.php`                                                |
-| Authorization              | `app/Policies`, `CheckRole.php`, `ProtectsAuthenticatedState.php`                                                                |
+| Area | Entry points and implementation |
+| --- | --- |
+| Authentication | `app/Actions/Fortify`, `auth.php`, user model and profile Livewire pages |
+| Donation checkout | `CreateDonation.php`, `DonationCheckoutService.php`, `DonationDraftService.php` |
+| Payment processing | `StripeWebhookController.php`, `DonationResultController.php`, `StripeDonationService.php`, `StripeRecurringDonationService.php` |
+| Persistence | `RecordDonation.php`, `app/Models`, `database/migrations` |
+| Donor dashboard | `DonationsOverview.php`, `ShowDonation.php`, `DonationReceiptController.php` |
+| Mail | `DonationNotificationService.php`, `EmailDeliveryService.php`, `app/Mail` |
+| Support and administration | `support.php`, `admin.php`, `channels.php`, `SupportInbox.php`, `SupportChat.php` |
+| Authorization | `app/Policies`, `CheckRole.php`, `ProtectsAuthenticatedState.php` |
 
 ### Donation lifecycle
 
@@ -75,7 +75,7 @@ flowchart TD
 
 The browser's return URL is not proof of payment. Stripe resources are retrieved and checked against the locally stored checkout reference, currency, amount and appropriate payment state. One-time payments use iDEAL. Monthly agreements require SEPA Direct Debit authorization; verified monthly invoice payments may use iDEAL or SEPA Direct Debit. A monthly setup or incomplete subscription is not itself a paid donation. Invoice payment events create the corresponding individual donation records when verified. Refund and dispute events synchronize separate adjustment records.
 
-The result page supports recovery and only displays results the current account or authorized browser session may access. The webhook endpoint independently verifies Stripe's signature before dispatching events. Transactional recording and unique provider identifiers limit duplicate persistence; notification delivery uses application-level idempotency and is not an absolute guarantee of exactly-once external delivery.
+The result page supports recovery and only displays results the current account or authorized browser session may access. The webhook endpoint independently verifies Stripe's signature before dispatching events. Transactions and unique provider identifiers protect donation records against duplication. Email delivery uses separate idempotency records and cache locks.
 
 ### Authentication and roles
 
@@ -83,13 +83,13 @@ Public users can browse and donate. Initial registration accepts email and passw
 
 ### Monthly donation management
 
-| Operation              | Implementation                                                                                                                              |
-| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| Change amount          | Update the subscription item with a dynamically created monthly price, using no proration; update the local amount and send a notification. |
-| Pause                  | Set Stripe pause collection behavior to `void` and record the pause locally.                                                                |
-| Resume                 | Resume a paused subscription or remove pause collection; the explicit resume path preserves the billing anchor.                             |
-| Cancel                 | Cancel with `invoice_now=false` and `prorate=false`, then record cancellation locally.                                                      |
-| Update payment details | Verify a matching succeeded setup intent, SEPA payment method and active multi-use mandate before changing the default method.              |
+| Operation | Implementation |
+| --- | --- |
+| Change amount | Update the subscription item with a dynamically created monthly price, using no proration; update the local amount and send a notification. |
+| Pause | Set Stripe pause collection behavior to `void` and record the pause locally. |
+| Resume | Resume a paused subscription or remove pause collection; the explicit resume path preserves the billing anchor. |
+| Cancel | Cancel with `invoice_now=false` and `prorate=false`, then record cancellation locally. |
+| Update payment details | Verify a matching succeeded setup intent, SEPA payment method and active multi-use mandate before changing the default method. |
 
 Monthly donation operations live in `StripeRecurringDonationService.php`.
 

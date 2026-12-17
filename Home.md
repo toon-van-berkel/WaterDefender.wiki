@@ -1,6 +1,6 @@
 ![Developer documentation — Setup, architecture and development standards](assets/banners/home.png)
 
-Welcome to the WaterDefender developer Wiki. This educational project demonstrates donation and supporter workflows with Laravel and Livewire. Use simulated Stripe sandbox payments only.
+Welcome to the WaterDefender developer Wiki. This educational project demonstrates donation and supporter workflows with Laravel and Livewire. Use fictional donor data and Stripe sandbox payments in demonstration environments.
 
 Start with the [repository README](https://github.com/toon-van-berkel/WaterDefender#readme) for an overview, installation instructions, ERD, deployment and edge cases. The Wiki provides the detailed technical and team references.
 
