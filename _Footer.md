@@ -1,1 +1,3 @@
-![A shield with inside a wave that has a water bottle floating in the wave.](https://github.com/toon-van-berkel/WaterDefender/blob/main/public/social-card-wide-transparent.png)
+![WaterDefender](assets/banners/footer.png)
+
+[Repository](https://github.com/toon-van-berkel/WaterDefender) · [Issues](https://github.com/toon-van-berkel/WaterDefender/issues) · [Wiki home](https://github.com/toon-van-berkel/WaterDefender/wiki)

@@ -1,0 +1,14 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="80"
+  height="42"
+  viewBox="0 0 80 42"
+>
+    <rect data-cargo="" x="1" y="3" width="51" height="29" rx="1" />
+    <path data-cab="" d="M54 12 H68 L79 22 V32 H54 Z" />
+    <path data-window="" d="M58 15 H66 L74 23 H58 Z" />
+    <path
+    data-wheels=""
+    d="M17 33 A6 6 0 1 0 5 33 A6 6 0 1 0 17 33 M48 33 A6 6 0 1 0 36 33 A6 6 0 1 0 48 33 M74 33 A6 6 0 1 0 62 33 A6 6 0 1 0 74 33"
+  />
+</svg>

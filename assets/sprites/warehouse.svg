@@ -1,0 +1,15 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="80"
+  height="56"
+  viewBox="0 0 80 56"
+>
+    <path data-body="" d="M2 19 L40 2 L78 19 V54 H2 Z" stroke-width=".5" />
+    <rect data-door="" x="23" y="26" width="34" height="28" />
+    <path
+    data-ribs=""
+    d="M23 33 H57 M23 40 H57 M23 47 H57"
+    fill="none"
+    stroke-width="1"
+  />
+</svg>

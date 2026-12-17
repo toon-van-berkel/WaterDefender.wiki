@@ -1,0 +1,30 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1200"
+  height="54"
+  viewBox="0 0 1200 54"
+><defs><linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1"><stop
+        stop-color="#073550"
+      /><stop offset="1" stop-color="#016597" /></linearGradient></defs>
+ <rect width="1200" height="54" rx="8" fill="url(#ocean)" />
+ <path
+    d="M780 54c110-18 159-48 247-25s118 13 173-9v34Z"
+    fill="#01CBE1"
+    opacity=".3"
+  />
+ <path
+    d="M770 54c115-24 154-50 237-32s129 10 193-10"
+    fill="none"
+    stroke="#01CBE1"
+    stroke-width="2"
+    opacity=".65"
+  />
+ <text
+    x="24"
+    y="34"
+    fill="#E0F7FA"
+    font-family="Inter, sans-serif"
+    font-weight="700"
+    font-size="18"
+  >WaterDefender</text>
+ </svg>

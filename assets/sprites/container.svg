@@ -1,0 +1,22 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="64"
+  height="34"
+  viewBox="0 0 64 34"
+>
+    <rect
+    data-body=""
+    x="1"
+    y="2"
+    width="62"
+    height="30"
+    rx="1"
+    stroke-width=".5"
+  />
+    <path
+    data-ribs=""
+    d="M8 5 V29 M16 5 V29 M24 5 V29 M32 5 V29 M40 5 V29 M48 5 V29 M56 5 V29"
+    fill="none"
+    stroke-width="1"
+  />
+</svg>

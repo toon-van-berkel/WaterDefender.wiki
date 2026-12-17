@@ -1,0 +1,17 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="64"
+  height="32"
+  viewBox="0 0 64 32"
+>
+    <path
+    data-body=""
+    d="M2 17 L12 14 L22 3 H43 L53 14 L62 18 V25 H2 Z"
+    stroke-width=".5"
+  />
+    <path data-windows="" d="M16 14 L24 6 H31 V14 Z M34 6 H41 L49 14 H34 Z" />
+    <path
+    data-wheels=""
+    d="M20 25 A6 6 0 1 0 8 25 A6 6 0 1 0 20 25 M56 25 A6 6 0 1 0 44 25 A6 6 0 1 0 56 25"
+  />
+</svg>

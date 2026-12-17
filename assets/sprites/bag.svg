@@ -1,0 +1,13 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="32"
+  height="40"
+  viewBox="0 0 32 40"
+>
+    <path
+    data-body=""
+    d="M11 9 L7 2 H25 L21 9 Q30 21 30 30 Q30 38 16 38 Q2 38 2 30 Q2 21 11 9 Z"
+    stroke-width=".5"
+  />
+    <rect data-tie="" x="10" y="8" width="12" height="2" rx="1" />
+</svg>

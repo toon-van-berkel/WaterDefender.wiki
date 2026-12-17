@@ -1,0 +1,15 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="48"
+  height="48"
+  viewBox="0 0 48 48"
+><rect width="48" height="48" rx="11" fill="#005783" /><g
+    transform="translate(7 7) scale(1.4167)"
+    fill="none"
+    stroke="#D6F8FD"
+    stroke-width="1.7"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ><path
+      d="m15 6 3-3 3 3-3 3-3-3ZM17 8 5 20l-2-2L15 6M4 4l4 4m8 8 4 4"
+    /></g></svg>

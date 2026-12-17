@@ -1,0 +1,84 @@
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="1200"
+  height="220"
+  viewBox="0 0 1200 220"
+><defs><linearGradient id="ocean" x1="0" y1="0" x2="1" y2="1"><stop
+        stop-color="#073550"
+      /><stop offset="1" stop-color="#016597" /></linearGradient></defs>
+ <rect width="1200" height="220" rx="14" fill="url(#ocean)" />
+ <path
+    d="M755 220C862 192 876 111 975 122s128 77 225 33v65Z"
+    fill="#01CBE1"
+    opacity=".14"
+  />
+ <path
+    d="M840 220c102-28 129-73 205-55s89 28 155 7v48Z"
+    fill="#01CBE1"
+    opacity=".21"
+  />
+ <path
+    d="M820 220c109-42 146-110 224-100s95 45 156 14"
+    stroke="#01CBE1"
+    stroke-width="2.5"
+    fill="none"
+    opacity=".65"
+  />
+ <g font-family="Inter, sans-serif">
+ <rect x="48" y="38" width="31" height="4" rx="2" fill="#01CBE1" />
+ <text
+      x="90"
+      y="45"
+      fill="#A9E9F1"
+      font-size="17"
+      font-weight="700"
+      letter-spacing="2"
+    >WATERDEFENDER</text>
+ <text
+      x="48"
+      y="110"
+      fill="#FFFFFF"
+      font-size="48"
+      font-weight="700"
+    >Routes &amp; Permissions</text>
+ <text
+      x="50"
+      y="155"
+      fill="#D6F1F7"
+      font-size="23"
+    >Application endpoints, roles and ownership checks</text>
+ </g>
+ <circle
+    cx="1061"
+    cy="101"
+    r="67"
+    fill="#004A73"
+    stroke="#50D8E9"
+    stroke-opacity=".6"
+    stroke-width="1.5"
+  />
+ <circle
+    cx="1061"
+    cy="101"
+    r="56"
+    fill="none"
+    stroke="#C9F5F9"
+    stroke-opacity=".2"
+  />
+ <g
+    transform="translate(1019 59) scale(3.5)"
+    fill="none"
+    stroke="#D3FAFF"
+    stroke-width="1.45"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  ><rect x="9" y="2" width="6" height="6" rx="1" /><rect
+      x="2"
+      y="16"
+      width="6"
+      height="6"
+      rx="1"
+    /><rect x="16" y="16" width="6" height="6" rx="1" /><path
+      d="M12 8v4M5 16v-4h14v4"
+    /></g>
+ </svg>
